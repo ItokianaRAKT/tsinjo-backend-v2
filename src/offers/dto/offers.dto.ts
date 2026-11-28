@@ -185,12 +185,12 @@ export class ListOffersDto {
   maxDistanceKm?: number;
 
   @ApiPropertyOptional({
-    enum: ['default', 'distance', 'dlc'],
+    enum: ['default', 'distance', 'dlc', 'price'],
     default: 'default',
   })
   @IsOptional()
-  @IsIn(['default', 'distance', 'dlc'])
-  sortBy?: 'default' | 'distance' | 'dlc';
+  @IsIn(['default', 'distance', 'dlc', 'price'])
+  sortBy?: 'default' | 'distance' | 'dlc' | 'price';
 
   @ApiPropertyOptional({ example: 1, default: 1, description: 'Page (1-indexée)' })
   @IsOptional()

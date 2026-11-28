@@ -32,11 +32,24 @@ describe('offer utils', () => {
       expirationDate: string,
       creatorCancellationCount = 0,
       distanceKm?: number,
+      price = 1000,
     ) => ({
       id,
+      price,
       expirationDate: new Date(expirationDate),
       distanceKm,
       creator: { creatorCancellationCount },
+    });
+
+    it('sorts by ascending price with sortBy=price', () => {
+      const offers = [
+        offer('expensive', '2026-11-25T00:00:00.000Z', 0, undefined, 3000),
+        offer('free', '2026-11-24T00:00:00.000Z', 0, undefined, 0),
+      ];
+
+      const sorted = sortOffers(offers, 'price', undefined, undefined, now);
+
+      expect(sorted.map((o) => o.id)).toEqual(['free', 'expensive']);
     });
 
     it('sorts by ascending DLC with sortBy=dlc', () => {
@@ -75,13 +88,13 @@ describe('offer utils', () => {
 
     it('defaultScore drops when the seller cancels often', () => {
       const clean = defaultScore(
-        { expirationDate: now, creator: { creatorCancellationCount: 0 } },
+        { price: 1000, expirationDate: now, creator: { creatorCancellationCount: 0 } },
         undefined,
         undefined,
         now,
       );
       const cancelled = defaultScore(
-        { expirationDate: now, creator: { creatorCancellationCount: 4 } },
+        { price: 1000, expirationDate: now, creator: { creatorCancellationCount: 4 } },
         undefined,
         undefined,
         now,

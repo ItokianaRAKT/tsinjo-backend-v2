@@ -29,7 +29,7 @@ export class OffersController {
   @Get()
   @ApiOperation({
     summary:
-      'Catalogue : offres actives avec filtres, recherche, tri (default/distance/dlc) et distance Haversine',
+      'Catalogue : offres actives avec filtres, recherche, tri (default/distance/dlc/price) et distance Haversine',
     description:
       'Synchronisation lazy du catalogue (no-shows +1h et expirations) exécutée avant chaque lecture.',
   })

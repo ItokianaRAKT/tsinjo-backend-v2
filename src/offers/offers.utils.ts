@@ -35,6 +35,7 @@ export function discountPercentage(
 }
 
 export interface ScoreableOffer {
+  price: number;
   expirationDate: Date;
   distanceKm?: number;
   creator: { creatorCancellationCount: number };
@@ -61,7 +62,7 @@ export function defaultScore(
 
 export function sortOffers<T extends ScoreableOffer>(
   offers: T[],
-  sortBy: 'default' | 'distance' | 'dlc',
+  sortBy: 'default' | 'distance' | 'dlc' | 'price',
   lat: number | undefined,
   lng: number | undefined,
   now: Date,
@@ -71,6 +72,8 @@ export function sortOffers<T extends ScoreableOffer>(
       return [...offers].sort(
         (a, b) => (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity),
       );
+    case 'price':
+      return [...offers].sort((a, b) => a.price - b.price);
     case 'dlc':
       return [...offers].sort(
         (a, b) => a.expirationDate.getTime() - b.expirationDate.getTime(),
